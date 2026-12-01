@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Station 3: Igneous Rocks & Bowen's Reaction Series — Science Olympiad Division B</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .timer.warn {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .timer.danger {
+      border-color: var(--bad);
+      color: var(--bad);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.05s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061021;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-success {
+      background: var(--ok);
+      color: #052e16;
+      border: none;
+      font-weight: 700;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pill {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .opt input { margin-top: 3px; accent-color: var(--accent); }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .q-dot.answered {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .q-dot.current {
+      outline: 2px solid var(--accent-2);
+    }
+    .paused-overlay {
+      text-align: center;
+      padding: 36px 16px;
+      background: #0f172a;
+      border: 1px dashed var(--warn);
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      background: #0f172a;
+    }
+    .review-item.correct { border-left: 4px solid var(--ok); }
+    .review-item.wrong { border-left: 4px solid var(--bad); }
+    .badge-ok { color: var(--ok); font-weight: 700; }
+    .badge-bad { color: var(--bad); font-weight: 700; }
+    .exp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hidden { display: none; }
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .review-item, .stat { background: #fff; color: #000; border-color: #cbd5e1; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">Station 3: Igneous Rocks & Bowen's Reaction Series</h1>
+        <p class="brand-sub">Division B Practice Station • Timed 6:00 • Textures, Compositions & Magmatic Crystallization</p>
+      </div>
+      <div class="timer-box no-print">
+        <span id="timerDisplay" class="timer">06:00</span>
+        <button id="pauseBtn" class="btn hidden" type="button">Pause</button>
+        <button id="resetBtn" class="btn hidden" type="button">Reset</button>
+      </div>
+    </header>
+
+    <!-- Start / Registration Card -->
+    <section id="startCard" class="card">
+      <h2 style="margin-top:0;">Competitor Check-In</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        Enter your name or team name to begin the <strong>6:00 station rotation</strong> (10 questions).
+        Answers and full explanations are revealed after submission or when time expires.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="competitorName">Student / Team Name *</label>
+          <input id="competitorName" type="text" placeholder="e.g., Aarya S. or Team B1" autocomplete="name" />
+        </div>
+        <div>
+          <label for="schoolOrDiv">School / Division (Optional)</label>
+          <input id="schoolOrDiv" type="text" placeholder="e.g., Smith Middle — Div B" />
+        </div>
+      </div>
+      <div id="startError" style="color:var(--bad); font-size:0.88rem; margin-top:8px;" class="hidden">
+        Please enter a competitor or team name before starting.
+      </div>
+      <div class="nav-row">
+        <button id="startBtn" class="btn btn-primary" type="button">Start 6:00 Station Quiz</button>
+        <span style="color:var(--muted); font-size:0.84rem;">Auto-submits at 00:00</span>
+      </div>
+    </section>
+
+    <!-- Active Quiz Card -->
+    <section id="quizCard" class="card hidden">
+      <div class="q-meta">
+        <span id="qCounter">Question 1 of 10</span>
+        <span id="qTag" class="pill">Topic</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+
+      <div id="pausedBanner" class="paused-overlay hidden">
+        <h3 style="margin:0 0 8px; color:var(--warn);">Station Timer Paused</h3>
+        <p style="color:var(--muted); margin:0 0 14px;">Questions are hidden while paused. Click Resume to continue.</p>
+        <button id="resumeBtn" class="btn btn-primary" type="button">Resume Timer</button>
+      </div>
+
+      <div id="questionBody" style="margin-top:18px;">
+        <p id="qPrompt" class="q-prompt"></p>
+        <div id="optionsContainer" class="options"></div>
+      </div>
+
+      <div class="q-dots" id="qDots"></div>
+
+      <div class="nav-row">
+        <div style="display:flex; gap:8px;">
+          <button id="prevBtn" class="btn" type="button">Previous</button>
+          <button id="nextBtn" class="btn" type="button">Next</button>
+        </div>
+        <button id="submitBtn" class="btn btn-success" type="button">Submit Station</button>
+      </div>
+    </section>
+
+    <!-- Score Report & Explanations -->
+    <section id="reportCard" class="card hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 style="margin:0;">Official Station Score Report</h2>
+          <p id="reportMeta" style="color:var(--muted); margin:4px 0 0;"></p>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="printBtn" class="btn" type="button">Print / Save PDF</button>
+          <button id="retakeBtn" class="btn btn-primary" type="button">New Competitor / Retake</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div id="statScore" class="stat-val">0 / 10</div>
+          <div class="stat-lbl">Raw Score</div>
+        </div>
+        <div class="stat">
+          <div id="statPct" class="stat-val">0%</div>
+          <div class="stat-lbl">Accuracy</div>
+        </div>
+        <div class="stat">
+          <div id="statTime" class="stat-val">00:00</div>
+          <div class="stat-lbl">Time Used</div>
+        </div>
+        <div class="stat">
+          <div id="statTier" class="stat-val" style="font-size:1.1rem;">—</div>
+          <div class="stat-lbl">Station Readiness</div>
+        </div>
+      </div>
+
+      <div id="webhookStatus" class="no-print" style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;"></div>
+
+      <h3 style="margin-top:22px;">Answer Key &amp; Detailed Explanations</h3>
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- Local Browser Scoreboard -->
+    <section class="card no-print">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h3 style="margin:0;">This Browser's Station Score Log</h3>
+          <p style="color:var(--muted); font-size:0.84rem; margin:2px 0 0;">
+            Saved automatically in this browser (<code>localStorage</code>). Export to share or aggregate scores.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="exportCsvBtn" class="btn" type="button">Export CSV</button>
+          <button id="exportJsonBtn" class="btn" type="button">Export JSON</button>
+          <button id="clearLogBtn" class="btn" type="button">Clear Log</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Competitor</th>
+              <th>Group/Div</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Time</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboardBody">
+            <tr><td colspan="6" style="color:var(--muted);">No attempts recorded on this device yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STATION_NUM = 3;
+    const STATION_TITLE = "Station 3: Igneous Rocks & Bowen's Reaction Series";
+    const STORAGE_KEY = "scioly_divb_rocks_station_" + STATION_NUM + "_v1";
+    const TOTAL_SECONDS = 360; // 6 minutes per station
+    // Optional: set a Google Apps Script Web App URL below to log scores to a shared Google Sheet
+    const SCORE_WEBHOOK_URL = "";
+
+    const QUESTIONS = [{"id": 1, "tag": "Cooling Rate & Crystal Size", "prompt": "Two igneous rocks share the same mafic mineral composition, but Rock X has large, easily visible interlocking crystals (phaneritic) while Rock Y is very fine-grained (aphanitic). What explains this difference?", "options": ["Rock X cooled slowly beneath Earth's surface; Rock Y cooled rapidly at or near the surface", "Rock X is chemical sedimentary; Rock Y is foliated metamorphic", "Rock X has higher silica (>75%) than Rock Y", "Rock Y formed by cementation of volcanic ash only"], "answer": 0, "explanation": "Slow cooling in intrusive magma chambers gives ions time to migrate and form large crystals (phaneritic), whereas rapid cooling of lava at the surface yields tiny crystals (aphanitic)."}, {"id": 2, "tag": "Porphyritic Texture", "prompt": "An igneous rock contains large, well-formed crystals surrounded by a much finer-grained groundmass. What does this two-stage texture (porphyritic) indicate?", "options": ["Two-stage cooling history: slow crystallization at depth followed by faster cooling after magma ascent or eruption", "Direct precipitation of salt from evaporating seawater", "Compaction of plant remains in a swamp", "Complete melting and recrystallization under high pressure"], "answer": 0, "explanation": "Porphyritic texture with larger phenocrysts in a finer matrix records a change in cooling rate—such as initial slow cooling underground followed by quicker cooling near or at the surface."}, {"id": 3, "tag": "Felsic vs. Mafic Composition", "prompt": "Compared to a mafic igneous rock, a felsic igneous rock generally has:", "options": ["Higher silica (SiO2) content, lighter overall color, and more quartz and potassium feldspar", "Higher iron and magnesium content and darker ferromagnesian minerals", "Higher density and more olivine and pyroxene", "Exclusive formation on ocean ridges with zero quartz"], "answer": 0, "explanation": "Felsic rocks (such as granite and rhyolite) are rich in silica, potassium/sodium feldspars, and quartz, and are typically lighter colored and less dense than mafic rocks (such as gabbro and basalt)."}, {"id": 4, "tag": "Bowen's Discontinuous Branch", "prompt": "Along the discontinuous ferromagnesian branch of Bowen's Reaction Series, which sequence lists minerals from higher temperature crystallization to lower temperature crystallization?", "options": ["Olivine -> Pyroxene -> Amphibole -> Biotite", "Biotite -> Amphibole -> Pyroxene -> Olivine", "Quartz -> Muscovite -> Plagioclase -> Olivine", "Pyroxene -> Olivine -> Biotite -> Amphibole"], "answer": 0, "explanation": "On Bowen's discontinuous branch, crystallizing minerals change crystal structure step-by-step as temperature drops: olivine -> pyroxene -> amphibole -> biotite."}, {"id": 5, "tag": "Bowen's Continuous Plagioclase Series", "prompt": "Along the continuous plagioclase feldspar branch of Bowen's Reaction Series, how does plagioclase composition change as magma cools from higher to lower temperatures?", "options": ["From calcium-rich (calcic) toward sodium-rich (sodic)", "From sodium-rich (sodic) toward calcium-rich (calcic)", "From pure potassium feldspar to pure olivine", "It remains chemically identical with no Ca-to-Na shift"], "answer": 0, "explanation": "Plagioclase forms a solid-solution series where higher-temperature crystals are richer in calcium (anorthite-rich) and lower-temperature crystals become progressively richer in sodium (albite-rich)."}, {"id": 6, "tag": "Late-Stage Felsic Minerals", "prompt": "According to Bowen's Reaction Series, which minerals typically crystallize at lower temperatures toward the felsic end of magma cooling?", "options": ["Potassium feldspar, muscovite, and quartz", "Olivine, calcic plagioclase, and pyroxene", "Halite, gypsum, and sylvite", "Calcite and dolomite"], "answer": 0, "explanation": "Potassium feldspar (orthoclase/microcline), muscovite mica, and quartz crystallize later at lower temperatures in silica-rich residual melts."}, {"id": 7, "tag": "Volcanic Glass & Gas Escapes", "prompt": "Which pair of volcanic features/rocks is directly associated with rapid quenching without crystal growth (volcanic glass) and trapped gas bubbles from escaping volatiles?", "options": ["Obsidian (glassy) and scoria/pumice (vesicular)", "Gabbro (phaneritic) and arkose (clastic)", "Marble (non-foliated) and shale (fissile)", "Conglomerate (clastic) and rock salt (evaporite)"], "answer": 0, "explanation": "Obsidian cools so rapidly that atoms cannot organize into a crystal lattice (glassy texture), while scoria and pumice preserve vesicles left by expanding volcanic gases."}, {"id": 8, "tag": "Intrusive vs. Extrusive Mafic Pair", "prompt": "A coarse-grained intrusive rock has the same mafic mineral makeup as fine-grained basalt. What is this coarse-grained intrusive rock?", "options": ["Gabbro", "Rhyolite", "Andesite", "Pumice"], "answer": 0, "explanation": "Gabbro is the coarse-grained (phaneritic) intrusive equivalent of basalt, composed largely of calcic plagioclase and pyroxene (often with olivine)."}, {"id": 9, "tag": "Intermediate Volcanic Arc Rock", "prompt": "A fine-grained (aphanitic) igneous rock of intermediate composition—commonly associated with subduction-zone volcanic arcs—is the extrusive counterpart of diorite. What is it?", "options": ["Andesite", "Dunite", "Pegmatite", "Rock gypsum"], "answer": 0, "explanation": "Andesite is a fine-grained volcanic rock with intermediate silica and mineral composition between basalt/gabbro and rhyolite/granite, matching plutonic diorite."}, {"id": 10, "tag": "Ultramafic Composition", "prompt": "An igneous rock dominated by ferromagnesian minerals—especially olivine and pyroxene—with very low silica content (<45% SiO2) is classified as:", "options": ["Ultramafic", "Felsic", "Evaporitic", "Argillaceous"], "answer": 0, "explanation": "Ultramafic rocks (such as peridotite and dunite) contain very low silica and are dominated by dark Mg- and Fe-rich minerals like olivine and pyroxene."}];
+
+    let competitor = "";
+    let groupInfo = "";
+    let currentIdx = 0;
+    let selections = Array(QUESTIONS.length).fill(null);
+    let remainingSec = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isPaused = false;
+    let isSubmitted = false;
+
+    const startCard = document.getElementById("startCard");
+    const quizCard = document.getElementById("quizCard");
+    const reportCard = document.getElementById("reportCard");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const pausedBanner = document.getElementById("pausedBanner");
+    const questionBody = document.getElementById("questionBody");
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSec);
+      timerDisplay.classList.remove("warn", "danger");
+      if (remainingSec <= 30) {
+        timerDisplay.classList.add("danger");
+      } else if (remainingSec <= 90) {
+        timerDisplay.classList.add("warn");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused && !isSubmitted) {
+          remainingSec -= 1;
+          updateTimerUI();
+          if (remainingSec <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qCounter").textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qPrompt").textContent = q.prompt;
+
+      const answeredCount = selections.filter(v => v !== null).length;
+      document.getElementById("progressBar").style.width = `${(answeredCount / QUESTIONS.length) * 100}%`;
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const label = document.createElement("label");
+        label.className = "opt" + (selections[currentIdx] === idx ? " selected" : "");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "currentOption";
+        radio.checked = selections[currentIdx] === idx;
+        radio.addEventListener("change", () => {
+          selections[currentIdx] = idx;
+          renderQuestion();
+          renderDots();
+        });
+        const span = document.createElement("span");
+        span.textContent = optText;
+        label.appendChild(radio);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").disabled = currentIdx === QUESTIONS.length - 1;
+      renderDots();
+    }
+
+    function renderDots() {
+      const dots = document.getElementById("qDots");
+      dots.innerHTML = "";
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = "q-dot" +
+          (selections[idx] !== null ? " answered" : "") +
+          (idx === currentIdx ? " current" : "");
+        btn.addEventListener("click", () => {
+          currentIdx = idx;
+          renderQuestion();
+        });
+        dots.appendChild(btn);
+      });
+    }
+
+    function setPaused(state) {
+      isPaused = state;
+      pausedBanner.classList.toggle("hidden", !isPaused);
+      questionBody.classList.toggle("hidden", isPaused);
+      document.getElementById("qDots").classList.toggle("hidden", isPaused);
+      pauseBtn.textContent = isPaused ? "Resume" : "Pause";
+    }
+
+    function resetAttemptToStart() {
+      clearInterval(timerInterval);
+      currentIdx = 0;
+      selections = Array(QUESTIONS.length).fill(null);
+      remainingSec = TOTAL_SECONDS;
+      isPaused = false;
+      isSubmitted = false;
+      updateTimerUI();
+      pauseBtn.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      quizCard.classList.add("hidden");
+      reportCard.classList.add("hidden");
+      startCard.classList.remove("hidden");
+    }
+
+    function loadLog() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLog(rows) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    }
+
+    function renderScoreboard() {
+      const tbody = document.getElementById("scoreboardBody");
+      const rows = loadLog();
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No attempts recorded on this device yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.competitor)}</strong></td>
+          <td>${escapeHtml(r.group || "—")}</td>
+          <td>${r.score} / ${r.total}</td>
+          <td>${r.accuracy}%</td>
+          <td>${escapeHtml(r.timeUsed)}</td>
+          <td>${escapeHtml(r.submittedAt)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function maybePostWebhook(record) {
+      const statusEl = document.getElementById("webhookStatus");
+      if (!SCORE_WEBHOOK_URL) {
+        statusEl.textContent = "Score saved locally in this browser. Use Export CSV / JSON or Print to share your result.";
+        return;
+      }
+      statusEl.textContent = "Submitting score to shared scoreboard...";
+      try {
+        await fetch(SCORE_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        statusEl.textContent = "Score sent to shared scoreboard endpoint.";
+      } catch {
+        statusEl.textContent = "Could not reach shared endpoint; score is still saved locally.";
+      }
+    }
+
+    function finishQuiz(timedOut = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      pauseBtn.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      quizCard.classList.add("hidden");
+      reportCard.classList.remove("hidden");
+
+      let score = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = selections[idx];
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) score += 1;
+
+        const chosenText = chosen === null ? "No answer selected" : q.options[chosen];
+        const correctText = q.options[q.answer];
+
+        const item = document.createElement("div");
+        item.className = "review-item " + (isCorrect ? "correct" : "wrong");
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>Q${idx + 1} (${escapeHtml(q.tag)})</strong>
+            <span class="${isCorrect ? "badge-ok" : "badge-bad"}">${isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>
+          </div>
+          <p style="margin:8px 0;">${escapeHtml(q.prompt)}</p>
+          <div style="font-size:0.9rem;">
+            <div><strong>Your Answer:</strong> ${escapeHtml(chosenText)}</div>
+            <div><strong>Correct Answer:</strong> ${escapeHtml(correctText)}</div>
+          </div>
+          <div class="exp-box">
+            <strong>Explanation:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const elapsed = Math.min(TOTAL_SECONDS, Math.max(0, TOTAL_SECONDS - remainingSec));
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      let tier = "Needs Review";
+      if (pct >= 90) tier = "Medal Contender";
+      else if (pct >= 75) tier = "Strong Foundation";
+      else if (pct >= 50) tier = "Developing";
+
+      document.getElementById("statScore").textContent = `${score} / ${QUESTIONS.length}`;
+      document.getElementById("statPct").textContent = `${pct}%`;
+      document.getElementById("statTime").textContent = formatTime(elapsed);
+      document.getElementById("statTier").textContent = tier;
+
+      const statusNote = timedOut ? " • Auto-submitted at 00:00" : "";
+      document.getElementById("reportMeta").textContent =
+        `Competitor: ${competitor}${groupInfo ? " (" + groupInfo + ")" : ""} • ${STATION_TITLE}${statusNote}`;
+
+      const record = {
+        station: STATION_NUM,
+        stationTitle: STATION_TITLE,
+        competitor,
+        group: groupInfo,
+        score,
+        total: QUESTIONS.length,
+        accuracy: pct,
+        timeUsed: formatTime(elapsed),
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const rows = loadLog();
+      rows.unshift(record);
+      saveLog(rows);
+      renderScoreboard();
+      maybePostWebhook(record);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("competitorName");
+      const errEl = document.getElementById("startError");
+      const val = nameInput.value.trim();
+      if (!val) {
+        errEl.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+      errEl.classList.add("hidden");
+      competitor = val;
+      groupInfo = document.getElementById("schoolOrDiv").value.trim();
+
+      currentIdx = 0;
+      selections = Array(QUESTIONS.length).fill(null);
+      remainingSec = TOTAL_SECONDS;
+      isPaused = false;
+      isSubmitted = false;
+      updateTimerUI();
+
+      startCard.classList.add("hidden");
+      reportCard.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      pauseBtn.classList.remove("hidden");
+      resetBtn.classList.remove("hidden");
+      setPaused(false);
+      renderQuestion();
+      startTimer();
+    });
+
+    pauseBtn.addEventListener("click", () => setPaused(!isPaused));
+    resumeBtn.addEventListener("click", () => setPaused(false));
+    resetBtn.addEventListener("click", resetAttemptToStart);
+    document.getElementById("retakeBtn").addEventListener("click", resetAttemptToStart);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIdx < QUESTIONS.length - 1) { currentIdx += 1; renderQuestion(); }
+    });
+    document.getElementById("submitBtn").addEventListener("click", () => finishQuiz(false));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const data = JSON.stringify(loadLog(), null, 2);
+      downloadFile(data, `station${STATION_NUM}_scores.json`, "application/json");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = loadLog();
+      const headers = ["station", "stationTitle", "competitor", "group", "score", "total", "accuracy", "timeUsed", "submittedAt"];
+      const lines = [headers.join(",")];
+      rows.forEach(r => {
+        lines.push(headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      downloadFile(lines.join("\n"), `station${STATION_NUM}_scores.csv`, "text/csv;charset=utf-8;");
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      if (confirm("Clear all score entries saved in this browser for this station?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderScoreboard();
+      }
+    });
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    updateTimerUI();
+    renderScoreboard();
+  </script>
+</body>
+</html>

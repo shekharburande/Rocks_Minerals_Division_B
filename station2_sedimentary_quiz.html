@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Station 2: Sedimentary Rocks & Environments — Science Olympiad Division B</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .timer.warn {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .timer.danger {
+      border-color: var(--bad);
+      color: var(--bad);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.05s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061021;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-success {
+      background: var(--ok);
+      color: #052e16;
+      border: none;
+      font-weight: 700;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pill {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .opt input { margin-top: 3px; accent-color: var(--accent); }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .q-dot.answered {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .q-dot.current {
+      outline: 2px solid var(--accent-2);
+    }
+    .paused-overlay {
+      text-align: center;
+      padding: 36px 16px;
+      background: #0f172a;
+      border: 1px dashed var(--warn);
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      background: #0f172a;
+    }
+    .review-item.correct { border-left: 4px solid var(--ok); }
+    .review-item.wrong { border-left: 4px solid var(--bad); }
+    .badge-ok { color: var(--ok); font-weight: 700; }
+    .badge-bad { color: var(--bad); font-weight: 700; }
+    .exp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hidden { display: none; }
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .review-item, .stat { background: #fff; color: #000; border-color: #cbd5e1; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">Station 2: Sedimentary Rocks & Environments</h1>
+        <p class="brand-sub">Division B Practice Station • Timed 6:00 • Clastic, Chemical, Biogenic & Depositional Settings</p>
+      </div>
+      <div class="timer-box no-print">
+        <span id="timerDisplay" class="timer">06:00</span>
+        <button id="pauseBtn" class="btn hidden" type="button">Pause</button>
+        <button id="resetBtn" class="btn hidden" type="button">Reset</button>
+      </div>
+    </header>
+
+    <!-- Start / Registration Card -->
+    <section id="startCard" class="card">
+      <h2 style="margin-top:0;">Competitor Check-In</h2>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        Enter your name or team name to begin the <strong>6:00 station rotation</strong> (10 questions).
+        Answers and full explanations are revealed after submission or when time expires.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="competitorName">Student / Team Name *</label>
+          <input id="competitorName" type="text" placeholder="e.g., Aarya S. or Team B1" autocomplete="name" />
+        </div>
+        <div>
+          <label for="schoolOrDiv">School / Division (Optional)</label>
+          <input id="schoolOrDiv" type="text" placeholder="e.g., Smith Middle — Div B" />
+        </div>
+      </div>
+      <div id="startError" style="color:var(--bad); font-size:0.88rem; margin-top:8px;" class="hidden">
+        Please enter a competitor or team name before starting.
+      </div>
+      <div class="nav-row">
+        <button id="startBtn" class="btn btn-primary" type="button">Start 6:00 Station Quiz</button>
+        <span style="color:var(--muted); font-size:0.84rem;">Auto-submits at 00:00</span>
+      </div>
+    </section>
+
+    <!-- Active Quiz Card -->
+    <section id="quizCard" class="card hidden">
+      <div class="q-meta">
+        <span id="qCounter">Question 1 of 10</span>
+        <span id="qTag" class="pill">Topic</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+
+      <div id="pausedBanner" class="paused-overlay hidden">
+        <h3 style="margin:0 0 8px; color:var(--warn);">Station Timer Paused</h3>
+        <p style="color:var(--muted); margin:0 0 14px;">Questions are hidden while paused. Click Resume to continue.</p>
+        <button id="resumeBtn" class="btn btn-primary" type="button">Resume Timer</button>
+      </div>
+
+      <div id="questionBody" style="margin-top:18px;">
+        <p id="qPrompt" class="q-prompt"></p>
+        <div id="optionsContainer" class="options"></div>
+      </div>
+
+      <div class="q-dots" id="qDots"></div>
+
+      <div class="nav-row">
+        <div style="display:flex; gap:8px;">
+          <button id="prevBtn" class="btn" type="button">Previous</button>
+          <button id="nextBtn" class="btn" type="button">Next</button>
+        </div>
+        <button id="submitBtn" class="btn btn-success" type="button">Submit Station</button>
+      </div>
+    </section>
+
+    <!-- Score Report & Explanations -->
+    <section id="reportCard" class="card hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h2 style="margin:0;">Official Station Score Report</h2>
+          <p id="reportMeta" style="color:var(--muted); margin:4px 0 0;"></p>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="printBtn" class="btn" type="button">Print / Save PDF</button>
+          <button id="retakeBtn" class="btn btn-primary" type="button">New Competitor / Retake</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div id="statScore" class="stat-val">0 / 10</div>
+          <div class="stat-lbl">Raw Score</div>
+        </div>
+        <div class="stat">
+          <div id="statPct" class="stat-val">0%</div>
+          <div class="stat-lbl">Accuracy</div>
+        </div>
+        <div class="stat">
+          <div id="statTime" class="stat-val">00:00</div>
+          <div class="stat-lbl">Time Used</div>
+        </div>
+        <div class="stat">
+          <div id="statTier" class="stat-val" style="font-size:1.1rem;">—</div>
+          <div class="stat-lbl">Station Readiness</div>
+        </div>
+      </div>
+
+      <div id="webhookStatus" class="no-print" style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;"></div>
+
+      <h3 style="margin-top:22px;">Answer Key &amp; Detailed Explanations</h3>
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- Local Browser Scoreboard -->
+    <section class="card no-print">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h3 style="margin:0;">This Browser's Station Score Log</h3>
+          <p style="color:var(--muted); font-size:0.84rem; margin:2px 0 0;">
+            Saved automatically in this browser (<code>localStorage</code>). Export to share or aggregate scores.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="exportCsvBtn" class="btn" type="button">Export CSV</button>
+          <button id="exportJsonBtn" class="btn" type="button">Export JSON</button>
+          <button id="clearLogBtn" class="btn" type="button">Clear Log</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Competitor</th>
+              <th>Group/Div</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Time</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboardBody">
+            <tr><td colspan="6" style="color:var(--muted);">No attempts recorded on this device yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STATION_NUM = 2;
+    const STATION_TITLE = "Station 2: Sedimentary Rocks & Environments";
+    const STORAGE_KEY = "scioly_divb_rocks_station_" + STATION_NUM + "_v1";
+    const TOTAL_SECONDS = 360; // 6 minutes per station
+    // Optional: set a Google Apps Script Web App URL below to log scores to a shared Google Sheet
+    const SCORE_WEBHOOK_URL = "";
+
+    const QUESTIONS = [{"id": 1, "tag": "Clast Rounding & Transport", "prompt": "Two coarse-grained clastic rocks contain abundant gravel-sized clasts (>2 mm) in a finer matrix. Specimen A has well-rounded pebbles, while Specimen B has sharp, angular fragments. What do these clast shapes indicate about sediment transport?", "options": ["Specimen A traveled farther or experienced higher abrasion energy; Specimen B formed closer to its source with minimal transport", "Specimen A is chemical; Specimen B is organic", "Specimen A cooled from lava; Specimen B precipitated in deep ocean water", "Specimen A has higher metamorphic grade than Specimen B"], "answer": 0, "explanation": "Rounding occurs as sharp edges and corners are abraded during transport in rivers, waves, or currents. Rounded clasts indicate longer or higher-energy transport (conglomerate), whereas angular clasts indicate minimal transport near the source (breccia)."}, {"id": 2, "tag": "Fissility & Fine Clastics", "prompt": "A very fine-grained clastic sedimentary rock composed of clay- and silt-sized particles tends to split along closely spaced, parallel planes into thin flakes or sheets. What is this property called?", "options": ["Fissility", "Conchoidal fracture", "Gneissic banding", "Vesicularity"], "answer": 0, "explanation": "Fissility is the tendency of fine-grained mudrocks—especially shale—to split into thin, roughly parallel layers due to compaction and alignment of clay minerals."}, {"id": 3, "tag": "Sandstone Composition & Maturity", "prompt": "A medium-grained clastic rock is composed predominantly of sand-sized quartz grains (>90% quartz), well-sorted and rounded, indicating prolonged weathering and transport. Which rock name fits best?", "options": ["Quartz sandstone", "Arkose", "Coquina", "Rock salt"], "answer": 0, "explanation": "Quartz sandstone consists mostly of quartz sand grains and represents textural and mineralogical maturity after less resistant grains (like feldspars and rock fragments) have been weathered away."}, {"id": 4, "tag": "Feldspar-Rich Sandstone", "prompt": "A coarse-to-medium grained sandstone contains an abundance of angular feldspar grains (often pinkish or reddish potassium feldspar) alongside quartz. What does this composition suggest?", "options": ["Relatively rapid erosion of a granitic or gneissic source with shorter transport or cooler/drier weathering conditions", "Deep-sea biochemical precipitation of silica", "Evaporation of a restricted marine basin", "High-grade regional metamorphism"], "answer": 0, "explanation": "Arkose is a feldspar-rich sandstone (typically >=25% feldspar). Because feldspar weathers to clay over long transport or warm/wet conditions, abundant angular feldspar points to nearby crystalline source rocks and less prolonged transport."}, {"id": 5, "tag": "Biochemical Shell Accumulation", "prompt": "A coarse, loosely cemented limestone is made almost entirely of broken and whole marine shell fragments and fossils with visible pore spaces between shells. Which rock is this?", "options": ["Coquina", "Chert", "Halite", "Anthracite"], "answer": 0, "explanation": "Coquina is a bioclastic/biochemical limestone composed of coarse, poorly sorted shell debris loosely bound together, commonly forming in shallow, wave-agitated marine environments."}, {"id": 6, "tag": "Spherical Carbonate Grains", "prompt": "A limestone consists of tiny, rounded, concentric sand-sized spheres formed as calcium carbonate precipitated around a nucleus (such as a shell fragment or sand grain) rolled back and forth in shallow, agitated water. What are these spheres called?", "options": ["Ooids (forming oolitic limestone)", "Porphyroblasts", "Phenocrysts", "Ammonites"], "answer": 0, "explanation": "Ooids are small (<2 mm), spherical to ellipsoidal carbonate grains with concentric layers precipitated in agitated, warm, shallow marine waters, lithifying into oolitic limestone."}, {"id": 7, "tag": "Evaporite Formation", "prompt": "Thick beds of crystalline halite and gypsum typically accumulate in which depositional setting?", "options": ["Arid basins or restricted lagoons/lakes where evaporation exceeds water inflow", "Deep abyssal plains below the carbonate compensation depth", "High-gradient mountain glacial moraines", "Active basaltic shield volcano vents"], "answer": 0, "explanation": "Evaporites like halite (rock salt) and gypsum form when saline water in restricted basins or desert lakes evaporates, concentrating dissolved ions until they precipitate."}, {"id": 8, "tag": "Microcrystalline Silica & Fracture", "prompt": "A hard (Mohs ~7), dense sedimentary rock composed of microcrystalline or cryptocrystalline quartz breaks with a smooth, curved, shell-like surface. Which rock and fracture type are described?", "options": ["Chert; conchoidal fracture", "Rock gypsum; basal cleavage", "Shale; cubic cleavage", "Travertine; fibrous fracture"], "answer": 0, "explanation": "Chert is microcrystalline/cryptocrystalline silica (SiO2) that is hard (~7) and exhibits conchoidal fracture, occurring as nodules in limestone/chalk or bedded deposits."}, {"id": 9, "tag": "Coal Rank Progression", "prompt": "As plant-derived organic matter undergoes progressive burial, compaction, and heating from peat toward higher coal ranks, which general trend occurs?", "options": ["Fixed carbon percentage increases while moisture and volatile matter decrease", "Moisture content increases while carbon content drops to zero", "It converts into a clastic sandstone with rounded pebbles", "It effervesces strongly in hydrochloric acid"], "answer": 0, "explanation": "Coalification progresses from peat -> lignite -> bituminous coal -> anthracite, increasing carbon concentration and heating value while driving off water and volatile gases."}, {"id": 10, "tag": "Precambrian Iron & Silica Banding", "prompt": "A distinctive sedimentary rock dating mostly to the Precambrian features alternating thin layers of iron-rich oxides (such as hematite or magnetite) and silica/chert. What is this rock?", "options": ["Banded iron formation (BIF)", "Arkose", "Travertine", "Breccia"], "answer": 0, "explanation": "Banded iron formations (BIFs) consist of alternating iron oxide and silica-rich bands and are major sources of iron ore, closely tied to oxygenation shifts in Earth's ancient oceans."}];
+
+    let competitor = "";
+    let groupInfo = "";
+    let currentIdx = 0;
+    let selections = Array(QUESTIONS.length).fill(null);
+    let remainingSec = TOTAL_SECONDS;
+    let timerInterval = null;
+    let isPaused = false;
+    let isSubmitted = false;
+
+    const startCard = document.getElementById("startCard");
+    const quizCard = document.getElementById("quizCard");
+    const reportCard = document.getElementById("reportCard");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const pausedBanner = document.getElementById("pausedBanner");
+    const questionBody = document.getElementById("questionBody");
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSec);
+      timerDisplay.classList.remove("warn", "danger");
+      if (remainingSec <= 30) {
+        timerDisplay.classList.add("danger");
+      } else if (remainingSec <= 90) {
+        timerDisplay.classList.add("warn");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused && !isSubmitted) {
+          remainingSec -= 1;
+          updateTimerUI();
+          if (remainingSec <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qCounter").textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qPrompt").textContent = q.prompt;
+
+      const answeredCount = selections.filter(v => v !== null).length;
+      document.getElementById("progressBar").style.width = `${(answeredCount / QUESTIONS.length) * 100}%`;
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const label = document.createElement("label");
+        label.className = "opt" + (selections[currentIdx] === idx ? " selected" : "");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "currentOption";
+        radio.checked = selections[currentIdx] === idx;
+        radio.addEventListener("change", () => {
+          selections[currentIdx] = idx;
+          renderQuestion();
+          renderDots();
+        });
+        const span = document.createElement("span");
+        span.textContent = optText;
+        label.appendChild(radio);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").disabled = currentIdx === QUESTIONS.length - 1;
+      renderDots();
+    }
+
+    function renderDots() {
+      const dots = document.getElementById("qDots");
+      dots.innerHTML = "";
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = "q-dot" +
+          (selections[idx] !== null ? " answered" : "") +
+          (idx === currentIdx ? " current" : "");
+        btn.addEventListener("click", () => {
+          currentIdx = idx;
+          renderQuestion();
+        });
+        dots.appendChild(btn);
+      });
+    }
+
+    function setPaused(state) {
+      isPaused = state;
+      pausedBanner.classList.toggle("hidden", !isPaused);
+      questionBody.classList.toggle("hidden", isPaused);
+      document.getElementById("qDots").classList.toggle("hidden", isPaused);
+      pauseBtn.textContent = isPaused ? "Resume" : "Pause";
+    }
+
+    function resetAttemptToStart() {
+      clearInterval(timerInterval);
+      currentIdx = 0;
+      selections = Array(QUESTIONS.length).fill(null);
+      remainingSec = TOTAL_SECONDS;
+      isPaused = false;
+      isSubmitted = false;
+      updateTimerUI();
+      pauseBtn.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      quizCard.classList.add("hidden");
+      reportCard.classList.add("hidden");
+      startCard.classList.remove("hidden");
+    }
+
+    function loadLog() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLog(rows) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    }
+
+    function renderScoreboard() {
+      const tbody = document.getElementById("scoreboardBody");
+      const rows = loadLog();
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">No attempts recorded on this device yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.competitor)}</strong></td>
+          <td>${escapeHtml(r.group || "—")}</td>
+          <td>${r.score} / ${r.total}</td>
+          <td>${r.accuracy}%</td>
+          <td>${escapeHtml(r.timeUsed)}</td>
+          <td>${escapeHtml(r.submittedAt)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function maybePostWebhook(record) {
+      const statusEl = document.getElementById("webhookStatus");
+      if (!SCORE_WEBHOOK_URL) {
+        statusEl.textContent = "Score saved locally in this browser. Use Export CSV / JSON or Print to share your result.";
+        return;
+      }
+      statusEl.textContent = "Submitting score to shared scoreboard...";
+      try {
+        await fetch(SCORE_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        statusEl.textContent = "Score sent to shared scoreboard endpoint.";
+      } catch {
+        statusEl.textContent = "Could not reach shared endpoint; score is still saved locally.";
+      }
+    }
+
+    function finishQuiz(timedOut = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      pauseBtn.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      quizCard.classList.add("hidden");
+      reportCard.classList.remove("hidden");
+
+      let score = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = selections[idx];
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) score += 1;
+
+        const chosenText = chosen === null ? "No answer selected" : q.options[chosen];
+        const correctText = q.options[q.answer];
+
+        const item = document.createElement("div");
+        item.className = "review-item " + (isCorrect ? "correct" : "wrong");
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>Q${idx + 1} (${escapeHtml(q.tag)})</strong>
+            <span class="${isCorrect ? "badge-ok" : "badge-bad"}">${isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>
+          </div>
+          <p style="margin:8px 0;">${escapeHtml(q.prompt)}</p>
+          <div style="font-size:0.9rem;">
+            <div><strong>Your Answer:</strong> ${escapeHtml(chosenText)}</div>
+            <div><strong>Correct Answer:</strong> ${escapeHtml(correctText)}</div>
+          </div>
+          <div class="exp-box">
+            <strong>Explanation:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+
+      const elapsed = Math.min(TOTAL_SECONDS, Math.max(0, TOTAL_SECONDS - remainingSec));
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      let tier = "Needs Review";
+      if (pct >= 90) tier = "Medal Contender";
+      else if (pct >= 75) tier = "Strong Foundation";
+      else if (pct >= 50) tier = "Developing";
+
+      document.getElementById("statScore").textContent = `${score} / ${QUESTIONS.length}`;
+      document.getElementById("statPct").textContent = `${pct}%`;
+      document.getElementById("statTime").textContent = formatTime(elapsed);
+      document.getElementById("statTier").textContent = tier;
+
+      const statusNote = timedOut ? " • Auto-submitted at 00:00" : "";
+      document.getElementById("reportMeta").textContent =
+        `Competitor: ${competitor}${groupInfo ? " (" + groupInfo + ")" : ""} • ${STATION_TITLE}${statusNote}`;
+
+      const record = {
+        station: STATION_NUM,
+        stationTitle: STATION_TITLE,
+        competitor,
+        group: groupInfo,
+        score,
+        total: QUESTIONS.length,
+        accuracy: pct,
+        timeUsed: formatTime(elapsed),
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const rows = loadLog();
+      rows.unshift(record);
+      saveLog(rows);
+      renderScoreboard();
+      maybePostWebhook(record);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("competitorName");
+      const errEl = document.getElementById("startError");
+      const val = nameInput.value.trim();
+      if (!val) {
+        errEl.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+      errEl.classList.add("hidden");
+      competitor = val;
+      groupInfo = document.getElementById("schoolOrDiv").value.trim();
+
+      currentIdx = 0;
+      selections = Array(QUESTIONS.length).fill(null);
+      remainingSec = TOTAL_SECONDS;
+      isPaused = false;
+      isSubmitted = false;
+      updateTimerUI();
+
+      startCard.classList.add("hidden");
+      reportCard.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      pauseBtn.classList.remove("hidden");
+      resetBtn.classList.remove("hidden");
+      setPaused(false);
+      renderQuestion();
+      startTimer();
+    });
+
+    pauseBtn.addEventListener("click", () => setPaused(!isPaused));
+    resumeBtn.addEventListener("click", () => setPaused(false));
+    resetBtn.addEventListener("click", resetAttemptToStart);
+    document.getElementById("retakeBtn").addEventListener("click", resetAttemptToStart);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx -= 1; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIdx < QUESTIONS.length - 1) { currentIdx += 1; renderQuestion(); }
+    });
+    document.getElementById("submitBtn").addEventListener("click", () => finishQuiz(false));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const data = JSON.stringify(loadLog(), null, 2);
+      downloadFile(data, `station${STATION_NUM}_scores.json`, "application/json");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = loadLog();
+      const headers = ["station", "stationTitle", "competitor", "group", "score", "total", "accuracy", "timeUsed", "submittedAt"];
+      const lines = [headers.join(",")];
+      rows.forEach(r => {
+        lines.push(headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      downloadFile(lines.join("\n"), `station${STATION_NUM}_scores.csv`, "text/csv;charset=utf-8;");
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      if (confirm("Clear all score entries saved in this browser for this station?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderScoreboard();
+      }
+    });
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    updateTimerUI();
+    renderScoreboard();
+  </script>
+</body>
+</html>
